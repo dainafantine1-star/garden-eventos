@@ -1,14 +1,7 @@
-# Garden Eventos
-Site responsivo do Garden Eventos, Teixeira de Freitas, Bahia. HTML, CSS e JavaScript, sem dependências de execução.
+# Doutor Francês
 
-## Executar
-`npm run build` gera a pasta `dist`. Publique como site estático.
+Site de ensino de francês com busto cinza, blocos de imagem cinza, carrosséis e faixas de texto animadas.
 
-## Vercel
-Importe este repositório. O `vercel.json` configura o build e a pasta de saída.
+HTML, CSS, JavaScript e fontes Manrope incorporados em `index.html`. Não exige dependências externas.
 
-## Conteúdo
-Fotos e logo obtidos das publicações públicas de @gardeneventostx, incluindo colaborações com Hadnael Lirio, Jackeline Decorações, Dreams Decor e Valderi Fotografia. Mantidos localmente para não depender de URLs temporárias do Instagram.
-WhatsApp e localização conferidos no Linktree oficial: https://linktr.ee/gardeneventos.
-O logotipo disponível no perfil tem resolução reduzida; substituir `assets/0.jpg` pelo arquivo original quando fornecido.
-Não há confirmação automática de reserva: o formulário abre o WhatsApp com as informações preenchidas. Não armazena dados no servidor.
+Execute `npm run build` para gerar `dist/index.html`. A configuração da Vercel está em `vercel.json`.
