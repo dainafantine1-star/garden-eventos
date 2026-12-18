@@ -1,8 +1,1 @@
-{
-  "name": "doutor-frances",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "build": "node build.mjs"
-  }
-}
+{"name":"ice-teacher-mah","private":true,"scripts":{"build":"node build.mjs"}}
