@@ -692,9 +692,9 @@ img { display: block; max-width: 100%; height: auto; }
   .ice-hero-copy { width: 100%; max-width: 520px; padding: 0 0 40px; text-align: center; }
   .ice-wordmark { margin-bottom: 18px; }
   .ice-hero-copy h1 { font-size: clamp(2.13rem, 8.8vw, 3.5rem); }
-  .ice-hero-photo { position: relative; inset: auto; order: -1; width: 100%; height: clamp(279px, 77vw, 500px); }
-  .ice-hero-photo img { object-position: 50% 24%; }
-  .ice-hero-photo::after { background: linear-gradient(180deg, transparent 61%, #101b3655 78%, #101b36 100%); }
+  .ice-hero-photo { position: relative; inset: auto; order: -1; width: 100%; height: clamp(320px, 94vw, 660px); overflow: hidden; }
+  .ice-hero-photo img { width: 145%; max-width: none; object-position: left 22%; }
+  .ice-hero-photo::after { background: linear-gradient(180deg, transparent 75%, #101b3655 89%, #101b36 100%); }
   .ice-hero-description { margin: 15px auto 22px; }
   .ice-method-grid, .ice-offer-grid { grid-template-columns: 1fr; }
   .ice-collage { height: clamp(310px, 101vw, 500px); max-width: 480px; margin-inline: auto; }
