@@ -687,14 +687,15 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 @media (max-width: 700px) {
-  .ice-hero-inner { min-height: auto; }
-  .ice-hero-copy { width: 100%; max-width: 520px; padding: 34px 0 17px; }
-  .ice-wordmark { margin-bottom: 24px; }
+  .ice-hero { display: flex; flex-direction: column; }
+  .ice-hero-inner { min-height: auto; justify-content: center; }
+  .ice-hero-copy { width: 100%; max-width: 520px; padding: 0 0 40px; text-align: center; }
+  .ice-wordmark { margin-bottom: 18px; }
   .ice-hero-copy h1 { font-size: clamp(2.13rem, 8.8vw, 3.5rem); }
-  .ice-hero-photo { position: relative; inset: auto; width: 100%; height: clamp(294px, 85vw, 540px); }
-  .ice-hero-photo img { object-position: 50% 22%; }
-  .ice-hero-photo::after { background: linear-gradient(180deg, #101b36, #101b3652 10%, transparent 23%); }
-  .ice-hero-description { margin: 15px 0 22px; }
+  .ice-hero-photo { position: relative; inset: auto; order: -1; width: 100%; height: clamp(279px, 77vw, 500px); }
+  .ice-hero-photo img { object-position: 50% 24%; }
+  .ice-hero-photo::after { background: linear-gradient(180deg, transparent 61%, #101b3655 78%, #101b36 100%); }
+  .ice-hero-description { margin: 15px auto 22px; }
   .ice-method-grid, .ice-offer-grid { grid-template-columns: 1fr; }
   .ice-collage { height: clamp(310px, 101vw, 500px); max-width: 480px; margin-inline: auto; }
   .ice-review-card { width: min(83vw, 340px); }
