@@ -70,7 +70,13 @@ for (const carousel of document.querySelectorAll("[data-ice-carousel]")) {
 
   if (isModules && window.gsap && window.ScrollTrigger) {
     const section = carousel.closest(".ice-curriculum");
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-height: 520px)", () => {
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
+      function setTravel() {
+        const travel = Math.ceil(Math.max(window.innerHeight * .95, distance() * 1.25));
+        section.style.setProperty("--module-travel", `${travel}px`);
+        return travel;
+      }
+
       section.classList.add("has-scroll-modules");
       const scroll = gsap.fromTo(viewport, { scrollLeft: 0 }, {
         scrollLeft: distance,
@@ -78,15 +84,16 @@ for (const carousel of document.querySelectorAll("[data-ice-carousel]")) {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${Math.max(window.innerHeight * 1.35, distance() * 1.3)}`,
-          pin: true,
+          end: () => `+=${setTravel()}`,
           scrub: true,
           invalidateOnRefresh: true,
         },
       });
       trigger = scroll.scrollTrigger;
+
       return () => {
         section.classList.remove("has-scroll-modules");
+        section.style.removeProperty("--module-travel");
         trigger = null;
       };
     });
@@ -124,13 +131,19 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.remove("is-pending");
+      entry.target.classList.add("is-revealed");
       reveal.unobserve(entry.target);
     }
-  }, { threshold: .09 });
+  }, { threshold: .1 });
 
   for (const element of document.querySelectorAll(".reveal, .teacher .wrap, .guarantee .wrap, .faq-section .section-title")) {
-    if (element.getBoundingClientRect().top > window.innerHeight) element.classList.add("reveal", "is-pending");
     reveal.observe(element);
+  }
+
+  for (const grid of document.querySelectorAll(".ice-detail-grid")) {
+    [...grid.children].forEach((card, index) => {
+      card.style.setProperty("--card-delay", `${index * 85}ms`);
+      reveal.observe(card);
+    });
   }
 }

@@ -450,7 +450,7 @@ img { display: block; max-width: 100%; height: auto; }
   border-radius: 999px;
   color: white;
   font-weight: 650;
-  background: linear-gradient(118deg, #294375 0%, #34446c 26%, #534463 56%, #713b54 82%, #883b52 100%);
+  background: linear-gradient(114deg, #101e3d 0%, #17264c 23%, #3a2a4b 45%, #762640 65%, #bc2138 86%, #e32a3b 100%);
 }
 .ice-arrow { flex: none; }
 .ice-method-button::after {
@@ -460,7 +460,7 @@ img { display: block; max-width: 100%; height: auto; }
   inset: 0 auto 0 -43%;
   width: 42%;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #ffffff40 48%, #ffffff12 72%, transparent);
+  background: linear-gradient(90deg, transparent, #ffffff2b 52%, #ffffff0e 78%, transparent);
   transform: skewX(-24deg);
   animation: ice-button-sweep 2.8s linear infinite;
 }
@@ -673,11 +673,18 @@ img { display: block; max-width: 100%; height: auto; }
 .ice-offer-card #buy { width: 100%; margin-top: 17px; }
 .ice-payment { margin-top: 9px; text-align: center; }
 
-.reveal.is-pending {
-  opacity: 0;
-  transform: translateY(20px);
+.is-revealed { animation: ice-reveal .46s ease-out both; }
+.ice-detail-card.is-revealed {
+  animation: ice-card-in .55s cubic-bezier(.2, .7, .25, 1) var(--card-delay, 0ms) both;
 }
-.reveal { transition: opacity .55s ease, transform .55s ease; }
+@keyframes ice-reveal {
+  from { opacity: .8; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ice-card-in {
+  from { opacity: .32; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (max-width: 700px) {
   .ice-hero-inner { min-height: auto; }
@@ -695,9 +702,7 @@ img { display: block; max-width: 100%; height: auto; }
   .ice-dock-brand span { font-size: .73rem; line-height: 1.2; }
   .ice-dock .ice-method-button { min-width: 141px; gap: 10px; padding-inline: 13px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .reveal.is-pending { opacity: 1; transform: none; }
-}
+
 
 html { scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
 
@@ -798,6 +803,17 @@ html { scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
 .ice-curriculum .ice-carousel-window { max-width: 1600px; margin-inline: auto; }
 .ice-scroll-hint { display: none; text-align: center; color: #ccd5e4; font-size: .86rem; }
 .ice-curriculum.has-scroll-modules {
+  overflow: visible;
+  padding-block: 0;
+}
+.ice-curriculum.has-scroll-modules::after {
+  content: "";
+  display: block;
+  height: var(--module-travel, 0px);
+}
+.has-scroll-modules .ice-curriculum-stage {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
