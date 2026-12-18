@@ -8,6 +8,8 @@
   <title>ICE · Inglês Comunicativo Essencial com Marcos Vinicius</title>
   <link rel="icon" href="assets/ice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -29,17 +31,42 @@
     </figure>
   </section>
   <div class="course-strip">
-    <div class="wrap"><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para experimentar</span></div>
+    <div class="course-strip-window">
+      <p class="visually-hidden">60 aulas curtas, um PDF por lição e 7 dias para pedir reembolso.</p>
+      <div class="course-strip-track" aria-hidden="true">
+        <div class="course-strip-group"><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span></div>
+        <div class="course-strip-group"><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span><span><strong>60 aulas</strong> curtas</span><span><strong>1 PDF</strong> por lição</span><span><strong>7 dias</strong> para pedir reembolso</span></div>
+      </div>
+    </div>
+    <button class="course-strip-toggle" type="button" aria-label="Pausar a faixa de benefícios" hidden></button>
   </div>
 
-  <section class="exam-fit" id="curso" aria-labelledby="fit-title">
-    <div class="wrap fit-inner">
-      <h2 id="fit-title">Na hora de falar,<br>o inglês trava?</h2>
-      <div class="fit-grid">
-        <article class="fit-card"><h3>A regra faz sentido no papel</h3><p>Você estudou tempos verbais e memorizou palavras. Juntar tudo numa conversa ainda leva tempo.</p></article>
-        <article class="fit-card"><h3>Você ensaia antes de responder</h3><p>Quando a conversa é com um cliente, durante uma viagem ou numa reunião, o receio de errar pode fazer você ficar em silêncio.</p></article>
-        <article class="fit-card"><h3>A rotina está cheia</h3><p>Entre trabalho, casa e família, nem sempre dá para encaixar uma aula longa. No ICE, você estuda uma lição curta de cada vez.</p></article>
+  <section class="section ice-detail ice-detail-dark" id="curso" aria-labelledby="fit-title">
+    <div class="wrap reveal">
+      <div class="section-title"><h2 id="fit-title">Na hora de falar,<br><strong>o inglês trava?</strong></h2></div>
+      <div class="ice-detail-grid">
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Base</span><span>Gramática</span></span>
+          <h3>A regra faz sentido no papel</h3><p>Você estudou tempos verbais e memorizou palavras. Juntar tudo numa conversa ainda leva tempo.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Prática</span><span>Conversação</span></span>
+          <h3>Você ensaia antes de responder</h3><p>Quando você precisa responder a um cliente ou falar numa viagem ou reunião, o receio de errar pode fazer você ficar em silêncio.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Rotina</span><span>Aulas curtas</span></span>
+          <h3>A agenda está cheia</h3><p>Entre trabalho, casa e família, nem sempre dá para encaixar uma aula longa. No ICE, você estuda uma lição curta de cada vez.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Começo</span><span>Nível inicial</span></span>
+          <h3>Seu primeiro contato com o inglês</h3><p>Se está começando agora, o curso parte do zero e apresenta frases que você já pode usar em conversas.</p>
+        </article>
+        <article class="ice-detail-card ice-detail-card-wide">
+          <span class="ice-detail-tag"><span>Revisão</span><span>Material em PDF</span></span>
+          <h3>Seu próximo passo</h3><p>Assista a uma aula, pratique em voz alta e volte ao PDF quando precisar revisar uma frase ou uma palavra.</p>
+        </article>
       </div>
+      <div class="section-actions"><a class="button ice-method-button" href="#oferta">Método ICE <svg class="ice-arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M7 16h9V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </section>
 
@@ -67,7 +94,7 @@
 
   <section class="section ice-showcase ice-curriculum" id="conteudo" aria-labelledby="program-title">
     <div class="section-title reveal"><h2 id="program-title">Do básico ao<br><strong>pré-intermediário</strong></h2><p>12 módulos e 60 aulas curtas para desenvolver a fala.</p></div>
-    <div class="ice-carousel" data-ice-carousel data-auto>
+    <div class="ice-carousel" data-ice-carousel data-scroll-modules>
       <div class="ice-carousel-window" id="ice-modulos" tabindex="0" aria-label="Temas dos módulos do ICE">
         <ul class="ice-carousel-list" role="list">
           <li class="ice-module-card"><span>Primeiros passos</span><div><h3>Primeiras frases</h3><p>Fale de gostos, preferências e necessidades. Monte negativas e perguntas com <i lang="en">do</i> e <i lang="en">does</i>.</p></div></li>
@@ -78,23 +105,40 @@
           <li class="ice-module-card"><span>Lojas e serviços</span><div><h3>Compras e quantidades</h3><p>Pergunte preços, horários e quantidades com <i lang="en">how much</i> e <i lang="en">how many</i>.</p></div></li>
         </ul>
       </div>
+      <p class="ice-scroll-hint">Role para percorrer os temas</p>
       <div class="ice-carousel-controls" aria-label="Controles dos temas">
         <button type="button" data-step="-1" aria-controls="ice-modulos" aria-label="Anterior">‹</button>
-        <button type="button" class="carousel-pause" data-pause aria-pressed="false">Pausar</button>
         <button type="button" data-step="1" aria-controls="ice-modulos" aria-label="Próximo">›</button>
       </div>
     </div>
   </section>
 
-  <section class="language-lab section" id="tutor" aria-labelledby="tutor-title">
-    <div class="wrap split-section">
-      <div><h2 id="tutor-title">Prática extra com o Vocab Node</h2><p>Depois da aula e da revisão do PDF, o tutor de IA propõe exercícios com o conteúdo daquela lição. Cada prática leva você a produzir, em média, de 40 a 50 frases.</p></div>
-      <div class="tutor-panel">
-        <p class="tutor-rate"><strong>+ R$ 69</strong> <span>por 2 meses de acesso</span></p>
-        <ul><li>Exercícios ligados às aulas do curso</li><li>Atividades e dever de casa na plataforma</li><li>Painel para consultar o que você já fez</li><li>Acesso a qualquer hora</li></ul>
-        <p>O tutor é opcional. Para adicioná-lo, selecione o Vocab Node na hora do pagamento.</p>
-        <a class="text-link" href="#oferta">Ver os detalhes da inscrição</a>
+  <section class="section ice-detail ice-detail-light" id="tutor" aria-labelledby="tutor-title">
+    <div class="wrap reveal">
+      <div class="section-title"><h2 id="tutor-title">Prática extra com<br><strong>o Vocab Node</strong></h2><p>Um tutor de IA para praticar o inglês que você acabou de estudar.</p></div>
+      <div class="ice-detail-grid">
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Lição</span><span>Exercícios</span></span>
+          <h3>Pratique o que acabou de estudar</h3><p>Depois da aula, o tutor de IA propõe exercícios ligados àquela lição. Em média, você produz de 40 a 50 frases por prática.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Rotina</span><span>Atividades</span></span>
+          <h3>Seu material no Vocab Node</h3><p>Encontre exercícios e dever de casa na mesma plataforma.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Progresso</span><span>Painel do aluno</span></span>
+          <h3>Veja o que já concluiu</h3><p>Consulte as práticas feitas antes de escolher a próxima lição para revisar.</p>
+        </article>
+        <article class="ice-detail-card">
+          <span class="ice-detail-tag"><span>Horário</span><span>Acesso flexível</span></span>
+          <h3>Pratique quando puder</h3><p>Use o tutor no horário que funciona para você.</p>
+        </article>
+        <article class="ice-detail-card ice-detail-card-wide">
+          <span class="ice-detail-tag"><span>Opcional</span><span>2 meses de acesso</span></span>
+          <h3>+ R$ 69 pelo tutor</h3><p>Para incluir a prática extra, selecione o Vocab Node na hora do pagamento.</p>
+        </article>
       </div>
+      <div class="section-actions"><a class="button ice-method-button" href="#oferta">Método ICE <svg class="ice-arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M7 16h9V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </section>
 
@@ -183,9 +227,11 @@
 <footer class="page-footer">
   <div class="wrap"><p><strong>ICE</strong> · Inglês Comunicativo Essencial</p><a href="https://www.instagram.com/teachermahvinicius/" target="_blank" rel="noopener">@teachermahvinicius</a></div>
 </footer>
-<div class="ice-dock" aria-label="Atalho para o preço do curso">
-  <div class="ice-dock-brand"><strong>ICE</strong><span>Inglês Comunicativo Essencial</span></div>
-  <a class="button ice-method-button" href="#oferta">Método ICE <svg class="ice-arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M7 16h9V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="ice-dock" aria-label="Atalho para o preço do curso" inert>
+  <div class="wrap ice-dock-inner">
+    <div class="ice-dock-brand"><strong>ICE</strong><span>Inglês Comunicativo Essencial</span></div>
+    <a class="button ice-method-button" href="#oferta">Método ICE <svg class="ice-arrow" width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M7 16h9V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
 </div>
 </body>
 </html>

@@ -29,29 +29,84 @@ if (updateOffer()) timer = window.setInterval(updateOffer, 1000);
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const hero = document.querySelector("#inicio");
+const dock = document.querySelector(".ice-dock");
+
+function updateDock() {
+  const visible = hero.getBoundingClientRect().bottom <= 0;
+  dock.classList.toggle("is-visible", visible);
+  dock.inert = !visible;
+}
+
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(updateDock).observe(hero);
+} else {
+  window.addEventListener("scroll", updateDock, { passive: true });
+}
+updateDock();
+
+const strip = document.querySelector(".course-strip");
+const stripToggle = strip.querySelector(".course-strip-toggle");
+
+function updateStripControl() {
+  stripToggle.hidden = reducedMotion.matches;
+}
+
+stripToggle.addEventListener("click", () => {
+  const paused = strip.classList.toggle("is-paused");
+  stripToggle.setAttribute("aria-label", paused ? "Retomar a faixa de benefícios" : "Pausar a faixa de benefícios");
+});
+reducedMotion.addEventListener("change", updateStripControl);
+updateStripControl();
+
+if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
 for (const carousel of document.querySelectorAll("[data-ice-carousel]")) {
   const viewport = carousel.querySelector(".ice-carousel-window");
   const content = carousel.querySelector(".ice-carousel-list");
-  const pause = carousel.querySelector("[data-pause]");
-  let resumeAt = 0;
+  const distance = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+  const isModules = carousel.hasAttribute("data-scroll-modules");
+  let trigger;
 
-  function step(direction) {
-    const card = content.firstElementChild;
-    const gap = Number.parseFloat(getComputedStyle(content).columnGap);
-    const stepWidth = card.getBoundingClientRect().width + gap;
-    const end = viewport.scrollWidth - viewport.clientWidth;
-    let target = viewport.scrollLeft + direction * stepWidth;
-    if (viewport.scrollLeft < 1 && direction < 0) target = repeat ? repeat.offsetLeft - content.offsetLeft - stepWidth : end;
-    if (viewport.scrollLeft >= end - 2 && direction > 0) target = 0;
-    resumeAt = performance.now() + 1250;
-    viewport.scrollTo({ left: target, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  if (isModules && window.gsap && window.ScrollTrigger) {
+    const section = carousel.closest(".ice-curriculum");
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-height: 520px)", () => {
+      section.classList.add("has-scroll-modules");
+      const scroll = gsap.fromTo(viewport, { scrollLeft: 0 }, {
+        scrollLeft: distance,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${Math.max(window.innerHeight * 1.35, distance() * 1.3)}`,
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+      trigger = scroll.scrollTrigger;
+      return () => {
+        section.classList.remove("has-scroll-modules");
+        trigger = null;
+      };
+    });
   }
 
-  const repeat = pause ? content.cloneNode(true) : null;
-  if (repeat) {
-    repeat.setAttribute("aria-hidden", "true");
-    repeat.inert = true;
-    viewport.append(repeat);
+  function step(direction) {
+    const gap = Number.parseFloat(getComputedStyle(content).columnGap);
+    const stepWidth = content.firstElementChild.getBoundingClientRect().width + (gap || 0);
+    const end = distance();
+    let target = viewport.scrollLeft + direction * stepWidth;
+    if (!isModules && viewport.scrollLeft < 1 && direction < 0) target = end;
+    if (!isModules && viewport.scrollLeft >= end - 2 && direction > 0) target = 0;
+    target = Math.min(Math.max(0, target), end);
+
+    if (trigger && end > 0) {
+      const top = trigger.start + (target / end) * (trigger.end - trigger.start);
+      window.scrollTo({ top, behavior: "smooth" });
+    } else {
+      viewport.scrollTo({ left: target, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
   }
 
   for (const button of carousel.querySelectorAll("[data-step]")) {
@@ -63,63 +118,6 @@ for (const carousel of document.querySelectorAll("[data-ice-carousel]")) {
     event.preventDefault();
     step(event.key === "ArrowRight" ? 1 : -1);
   });
-
-  if (!repeat) continue;
-  let inView = false;
-  let paused = false;
-  let hovering = false;
-  let frame = 0;
-  let previous = 0;
-  let remainder = 0;
-
-  function move(now) {
-    const delta = previous ? Math.min(now - previous, 33) : 0;
-    previous = now;
-    if (
-      !hovering &&
-      !carousel.contains(document.activeElement) &&
-      now >= resumeAt &&
-      !document.hidden
-    ) {
-      remainder += delta * .034;
-      const increment = Math.floor(remainder);
-      if (increment > 0) {
-        const length = repeat.offsetLeft - content.offsetLeft;
-        if (length > 0) viewport.scrollLeft = (viewport.scrollLeft + increment) % length;
-        remainder -= increment;
-      }
-    }
-    frame = requestAnimationFrame(move);
-  }
-
-  function refresh() {
-    cancelAnimationFrame(frame);
-    previous = 0;
-    pause.hidden = reducedMotion.matches;
-    if (inView && !paused && !reducedMotion.matches) frame = requestAnimationFrame(move);
-  }
-
-  pause.addEventListener("click", () => {
-    paused = !paused;
-    pause.textContent = paused ? "Reproduzir" : "Pausar";
-    pause.setAttribute("aria-pressed", String(paused));
-    refresh();
-  });
-
-  viewport.addEventListener("pointerenter", event => { hovering = event.pointerType === "mouse"; });
-  viewport.addEventListener("pointerleave", () => { hovering = false; });
-  viewport.addEventListener("pointerdown", () => { resumeAt = performance.now() + 1800; }, { passive: true });
-  viewport.addEventListener("wheel", () => { resumeAt = performance.now() + 1400; }, { passive: true });
-  reducedMotion.addEventListener("change", refresh);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      refresh();
-    }).observe(viewport);
-  } else {
-    inView = true;
-    refresh();
-  }
 }
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
@@ -131,7 +129,7 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     }
   }, { threshold: .09 });
 
-  for (const element of document.querySelectorAll(".reveal, .exam-fit .wrap, .language-lab .wrap, .teacher .wrap, .guarantee .wrap, .faq-section .section-title")) {
+  for (const element of document.querySelectorAll(".reveal, .teacher .wrap, .guarantee .wrap, .faq-section .section-title")) {
     if (element.getBoundingClientRect().top > window.innerHeight) element.classList.add("reveal", "is-pending");
     reveal.observe(element);
   }
